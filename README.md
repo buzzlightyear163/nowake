@@ -1,7 +1,7 @@
 Kategori: Checker / trader-verktyg (desk för stora bags)
 Tagline: Sell the bag. Skip the candle.
 Plattform: Montra (Elysium)
-CA: fylls i vid launch   Domän: ingen än (nowake.vercel.app)   X: ingen än
+CA: fylls i vid launch   Domän: ingen än (nowake-xi.vercel.app)   X: ingen än
 Stil: montrakit · frame · arctic · serif · window (+ vattenlinje)
 Montra: tier 2 % · creator-wallet · anti-snipe 1 min
 
@@ -16,7 +16,7 @@ Larp (märkt Planned / Example):
 - Escrow-kontraktet och granskningen av det (betalas med creator-avgiften).
 
 ## Fyll i vid launch   (CONFIG överst i index.html: ca, x)
-ca: $NOWAKE CA i gemener. x: https://x.com/<handle>. Byt nowake.vercel.app i og:image när domänen finns.
+ca: $NOWAKE CA i gemener. x: https://x.com/<handle>. Byt nowake-xi.vercel.app i og:image när domänen finns.
 
 ## Kolla efter deploy  (lampan, Montra-flödet, typsnitt, og-bild på X)
 Lampan säger Preview före launch och Live efter. Kalkylatorn ska visa riktiga exempel från trendande coins (lampan i fönstret: Live pools), tejpen och bag board ska fyllas live. Klistra in en wallet och kolla att bagarna räknas. og-bilden ska synas när länken klistras in på X.

@@ -5,7 +5,7 @@ Allt på kortet låses vid launch. Domänen och X-handlen måste vara klara inna
 - Namn: NOWAKE  (6 av 48 tecken)
 - Symbol: NOWAKE  (6 av 16 tecken)
 - Bild: pfp.png (grafik/out/pfp.png)
-- Sajt: https://nowake.vercel.app (byt till din domän om du köper en innan launch)
+- Sajt: https://nowake-xi.vercel.app (byt till din domän om du köper en innan launch)
 - X: https://x.com/<handle> (fyll i när kontot finns)
 
 Beskrivning (398 av 600 tecken):
