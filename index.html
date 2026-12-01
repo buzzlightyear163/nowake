@@ -1032,7 +1032,7 @@ const SNAP_TAPE = [["ELSIE", 10.75, 9.28, "22:03"], ["funded", 9.52, 6.99, "22:0
 const $ = s => document.querySelector(s), esc = Mon.esc;
 const Q96 = 2 ** 96;
 const fx = n => !isFinite(n) ? "–" : n >= 1000 ? Math.round(n).toLocaleString("en-US") : n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2);
-const getJ = async p => { const r = await fetch(Mon.API + p); if (!r.ok) throw new Error(r.status); return r.json(); };
+const getJ = async (p, tries = 2) => { for (let i = 0; ; i++) { try { const r = await fetch(Mon.API + p); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (i + 1 >= tries) throw e; await new Promise(r => setTimeout(r, 700 * (i + 1))); } } };
 const DET = new Map(); const det = ca => { if (!DET.has(ca)) DET.set(ca, getJ("/api/tokens/" + ca).catch(e => { DET.delete(ca); throw e; })); return DET.get(ca); };
 
 // Sell `bal` (raw) of a Montra coin straight into its Uniswap v4 pool. Montra's API gives the live pool state
@@ -1091,7 +1091,8 @@ function showBags(list, note) {
   document.querySelectorAll("#bags button").forEach(x => x.addEventListener("click", () => showBag(+x.dataset.i)));
   if (bags.length) showBag(0);
 }
-function calcDot(live) { const d = $("#calc-dot"); d.className = "dot " + (live ? "live" : "off"); d.textContent = live ? "Live pools" : "Snapshot " + SNAP_AT.split(", ")[1]; }
+let calcLive = false;
+function calcDot(live) { calcLive = live; const d = $("#calc-dot"); d.className = "dot " + (live ? "live" : "off"); d.textContent = live ? "Live pools" : "Snapshot " + SNAP_AT.split(", ")[1]; }
 async function liveExamples() {
   const toks = Mon.S.market.filter(t => t.address && t.quote && t.symbol !== "MONTRA").slice(0, 8);
   const res = await Promise.all(toks.map(async t => { try { const [d, h] = await Promise.all([det(t.address), getJ(`/api/tokens/${t.address}/holders?limit=3`)]); const top = (h.holders || []).find(x => x.pct < 20); return top ? impact(d, top.balance) : null; } catch (e) { return null; } }));
@@ -1215,6 +1216,8 @@ async function liveBoard() {
   const res = await Promise.all(toks.map(async t => { try { const [d, h] = await Promise.all([det(t.address), getJ(`/api/tokens/${t.address}/holders?limit=4`)]); return (h.holders || []).filter(x => x.pct < 20).map(x => { const r = impact(d, x.balance); if (r) r.who = x.address; return r; }); } catch (e) { return []; } }));
   const rows = res.flat().filter(Boolean).sort((a, b) => b.drop - a.drop).slice(0, 10);
   if (rows.length) boardRows(rows, true);
+  // if the calculator's own examples didn't load, seed it from the board (biggest bag per coin)
+  if (rows.length && !calcLive && !$("#w-in").value) { const seen = new Set(), ex = rows.filter(r => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 3); showBags(ex, "Example · biggest bag in a trending coin"); calcDot(true); }
 }
 boardRows(BOARD_SNAP.slice().sort((a, b) => b.drop - a.drop), false);
 
@@ -1228,7 +1231,8 @@ Mon.start(async S => {
   if (started || S.mode === "loading") return; started = true;
   $("#hero-note").textContent = S.mode === "snap" ? "Snapshot of Montra, " + SNAP_AT + " · the live site reads Montra directly" : "$NOWAKE goes live on Montra at launch · pool data is live";
   if (S.mode === "snap") return;
-  liveExamples().then(list => { if (list.length && !$("#w-in").value) { showBags(list, "Example · biggest bag in a trending coin"); calcDot(true); } });
+  const ex = async (n = 0) => { const list = await liveExamples(); if (list.length) { if (!$("#w-in").value) { showBags(list, "Example · biggest bag in a trending coin"); calcDot(true); } } else if (n < 2) setTimeout(() => ex(n + 1), 4000); };
+  ex();
   liveTape();
   liveBoard();
 });
