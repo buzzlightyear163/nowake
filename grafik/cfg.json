@@ -1,0 +1,64 @@
+{
+  "name": "NOWAKE",
+  "ticker": "NOWAKE",
+  "tagline": "Sell the bag. Skip the candle.",
+  "h1_a": "Sell the bag.",
+  "h1_b": "Skip the candle.",
+  "sub": "A sealed-bid desk for big Montra bags. One clearing price, wallet to wallet, no red candle.",
+  "banner_sub": "The sealed-bid desk for big Montra bags.",
+  "theme": "arctic",
+  "type": "serif",
+  "look": "window",
+  "pfp": "dark",
+  "mark_color": "var(--accent)",
+  "mark": "<svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2.5 17 8l-5 5.5L7 8z\" fill=\"currentColor\"/><path d=\"M3 17.5h18\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M7 21h10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".45\"/></svg>",
+  "card_title": "Candle calculator",
+  "kv": [
+    [
+      "bag",
+      "5.68% of $ELSIE"
+    ],
+    [
+      "through the pool",
+      "−33.5%"
+    ],
+    [
+      "you'd get",
+      "29.5 HYPE"
+    ],
+    [
+      "through NOWAKE",
+      "0.0%"
+    ],
+    [
+      "clears at",
+      "one price"
+    ]
+  ],
+  "water": {
+    "candles": [
+      [
+        0.2,
+        0.62
+      ],
+      [
+        0.34,
+        0.38
+      ],
+      [
+        0.47,
+        0.8
+      ],
+      [
+        0.6,
+        0.5
+      ],
+      [
+        0.72,
+        0.3
+      ]
+    ],
+    "calm": 0.88
+  },
+  "og_domain": false
+}
