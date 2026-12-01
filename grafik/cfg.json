@@ -1,64 +1,68 @@
 {
   "name": "NOWAKE",
   "ticker": "NOWAKE",
-  "tagline": "Sell the bag. Skip the candle.",
-  "h1_a": "Sell the bag.",
-  "h1_b": "Skip the candle.",
-  "sub": "A sealed-bid desk for big Montra bags. One clearing price, wallet to wallet, no red candle.",
-  "banner_sub": "The sealed-bid desk for big Montra bags.",
-  "theme": "arctic",
-  "type": "serif",
-  "look": "window",
-  "pfp": "dark",
-  "mark_color": "var(--accent)",
-  "mark": "<svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2.5 17 8l-5 5.5L7 8z\" fill=\"currentColor\"/><path d=\"M3 17.5h18\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M7 21h10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".45\"/></svg>",
-  "card_title": "Candle calculator",
-  "kv": [
-    [
-      "bag",
-      "5.68% of $ELSIE"
-    ],
-    [
-      "through the pool",
-      "−33.5%"
-    ],
-    [
-      "you'd get",
-      "29.5 HYPE"
-    ],
-    [
-      "through NOWAKE",
-      "0.0%"
-    ],
-    [
-      "clears at",
-      "one price"
-    ]
-  ],
-  "water": {
-    "candles": [
-      [
-        0.2,
-        0.62
-      ],
-      [
-        0.34,
-        0.38
-      ],
-      [
-        0.47,
-        0.8
-      ],
-      [
-        0.6,
-        0.5
-      ],
-      [
-        0.72,
-        0.3
-      ]
-    ],
-    "calm": 0.88
+  "bio": "Sealed-bid desk for big Montra bags. Buyers bid in HYPE, all winners pay one price, and the bag moves wallet to wallet. The chart never sees the candle.",
+  "palette": {
+    "bg": "#060B14",
+    "bg2": "#0D1626",
+    "ink": "#eef6fb",
+    "ink2": "#8a9bb0",
+    "accent": "#9FD8FF",
+    "accent2": "#3d7fb8"
   },
-  "og_domain": false
+  "font": "serif",
+  "seed": 0,
+  "mark": "<g fill='currentColor'><path d='M50 10 L72 33 L50 56 L28 33 Z'/><rect x='12' y='68' width='76' height='7' rx='3.5'/><rect x='28' y='82' width='44' height='7' rx='3.5' opacity='.45'/></g>",
+  "pfp": {
+    "style": "dark",
+    "scale": 0.48,
+    "glow": 0.18
+  },
+  "banner": {
+    "bg": "aurora",
+    "angle": -5,
+    "off": -0.2,
+    "wid": 0.15,
+    "warp": 0.6,
+    "vig": 0.4,
+    "lift": 0.02,
+    "text": "center",
+    "y": 0.36,
+    "size": 40,
+    "veil": false,
+    "line": "Sell the bag. Skip the candle."
+  },
+  "launch": {
+    "layout": "hero",
+    "bg": "aurora",
+    "angle": -5,
+    "off": -0.44,
+    "wid": 0.11,
+    "warp": 0.5,
+    "h1": [
+      "Sell the bag.",
+      "Skip the candle."
+    ],
+    "accent": "candle.",
+    "sub": "Buyers bid in HYPE, all winners pay one price, and the bag moves wallet to wallet. The chart never sees it.",
+    "card": {
+      "title": "Live · $NOWAKE on Montra",
+      "chips": [
+        "$ELSIE · 5.68%",
+        "$HRVST",
+        "$FADE"
+      ],
+      "rows": [
+        [
+          "Through the pool",
+          "−33.5% · 29.5 HYPE"
+        ],
+        [
+          "Through NOWAKE",
+          "0.0% on the chart"
+        ]
+      ],
+      "button": "Check a wallet"
+    }
+  }
 }
