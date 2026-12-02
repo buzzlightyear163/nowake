@@ -12,11 +12,11 @@
   },
   "font": "serif",
   "seed": 0,
-  "mark": "<g fill='currentColor'><path d='M50 10 L72 33 L50 56 L28 33 Z'/><rect x='12' y='68' width='76' height='7' rx='3.5'/><rect x='28' y='82' width='44' height='7' rx='3.5' opacity='.45'/></g>",
+  "mark": "<g fill='currentColor' transform='rotate(-20 50 50)'><path d='M8 46 A34 34 0 0 1 76 46 Z'/><path d='M24 54 A34 34 0 0 0 92 54 Z'/></g>",
   "pfp": {
-    "style": "dark",
-    "scale": 0.48,
-    "glow": 0.18
+    "style": "tint",
+    "scale": 0.7,
+    "glow": 0
   },
   "banner": {
     "bg": "aurora",
