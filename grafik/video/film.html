@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"H";src:url("file:///home/claude/montrakit/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2")}
+@font-face{font-family:"H";font-style:italic;src:url("file:///home/claude/montrakit/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")}
+@font-face{font-family:"B";font-weight:100 700;src:url("file:///home/claude/montrakit/node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")}
+@font-face{font-family:"M";font-weight:400;src:url("file:///home/claude/montrakit/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")}
+@font-face{font-family:"M";font-weight:500;src:url("file:///home/claude/montrakit/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2")}
+:root{--bg:#060b14;--bg2:#0b1424;--surface:#0d1626;--ink:#eef4f8;--ink2:rgba(238,244,248,.7);--ink3:rgba(238,244,248,.46);--acc:#9fd8ff;--down:#f0868b;--line:rgba(255,255,255,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(70% 60% at 50% 110%,rgba(61,127,184,.22),transparent 70%),radial-gradient(50% 40% at 80% -10%,rgba(159,216,255,.10),transparent 70%),linear-gradient(180deg,#081120 0%,var(--bg) 70%);color:var(--ink);font-family:"B",sans-serif}
+canvas{position:absolute;inset:0}
+.ab{position:absolute;will-change:opacity,transform}
+.hd{font-family:"H",serif;font-weight:400;letter-spacing:-.015em;line-height:1}
+.hd em{font-style:italic;color:var(--acc)}
+.mono{font-family:"M",monospace}
+.label{font-family:"M",monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.label i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:14px;vertical-align:2px}
+.tag{display:inline-block;font-family:"M",monospace;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:4px 14px}
+.panel{background:linear-gradient(180deg,rgba(13,22,38,.94),rgba(8,14,26,.94));border:1px solid rgba(255,255,255,.10);border-radius:22px;box-shadow:0 60px 140px -50px rgba(0,0,0,.8)}
+.row{display:grid;grid-template-columns:200px 1fr 210px;gap:26px;align-items:center;height:76px;border-bottom:1px solid var(--line);font-family:"M",monospace;font-size:24px;color:var(--ink2)}
+.row:last-child{border-bottom:0}
+.row .w{color:var(--ink3)}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.st{justify-self:end;font-size:18px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 14px;border:1px solid rgba(255,255,255,.16);color:var(--ink3)}
+.st.ok{color:#9fe0bd;border-color:rgba(159,224,189,.4)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.cmp>div{background:var(--surface);padding:28px 32px}
+.cmp b{display:block;font-family:"M",monospace;font-weight:400;font-size:74px;letter-spacing:-.04em;margin-top:10px}
+.card{width:470px;padding:34px 36px;border-radius:20px;background:linear-gradient(170deg,#122036,#0b1424 70%);border:1px solid rgba(255,255,255,.09)}
+.card b{display:block;font-family:"H",serif;font-weight:400;font-size:46px;letter-spacing:-.01em}
+.card p{margin-top:12px;font-size:22px;line-height:1.4;color:var(--ink2)}
+.card .tag{margin-top:22px;color:#9fe0bd;border-color:rgba(159,224,189,.4)}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:14px 26px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(6,11,20,.5);font-family:"M",monospace;font-size:26px;letter-spacing:.04em}
+.pill i{width:12px;height:12px;border-radius:50%;background:#9fe0bd;box-shadow:0 0 0 6px rgba(159,224,189,.18)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="water" width="1920" height="1080"></canvas>
+
+  <!-- A: one pool -->
+  <div class="ab label" id="a0" style="left:120px;top:110px"><i></i>Montra · one pool per coin</div>
+  <div class="ab hd" id="a1" style="left:116px;top:170px;font-size:104px">Every Montra coin<br>trades in one pool.</div>
+  <div class="ab hd" id="a2" style="left:116px;top:170px;font-size:104px">A big sell has<br><em>nowhere else to go.</em></div>
+  <div class="ab mono" id="a3" style="left:0;top:0;font-size:24px;color:var(--ink2);text-align:center;width:420px">5.68% of supply<br><span style="color:var(--ink3)">sold into the pool</span></div>
+  <div class="ab mono" id="a4" style="right:150px;top:520px;font-size:150px;letter-spacing:-.05em;color:var(--down);text-align:right">−33.5%</div>
+  <div class="ab mono" id="a5" style="right:154px;top:690px;font-size:24px;color:var(--ink3);text-align:right">one candle · the whole chart sees it</div>
+
+  <!-- B: every exit leaves a wake -->
+  <div class="ab hd" id="b1" style="left:116px;top:170px;font-size:104px">Every big exit<br><em>leaves a wake.</em></div>
+  <div id="b-labels"></div>
+
+  <!-- C: NOWAKE -->
+  <svg class="ab" id="c-mark" viewBox="0 0 100 100" width="260" height="260" style="left:830px;top:250px;color:var(--acc);overflow:visible"><g transform="rotate(-20 50 50)" fill="currentColor"><path id="mk-top" d="M8 46 A34 34 0 0 1 76 46 Z"/><path id="mk-bot" d="M24 54 A34 34 0 0 0 92 54 Z"/></g></svg>
+  <div class="ab hd" id="c1" style="left:0;width:1920px;top:560px;text-align:center;font-size:150px;letter-spacing:.02em">NOWAKE</div>
+  <div class="ab hd" id="c2" style="left:0;width:1920px;top:735px;text-align:center;font-size:64px">Sell the bag. <em>Skip the candle.</em></div>
+
+  <!-- D: the desk -->
+  <div class="ab" id="d0" style="left:120px;top:150px"><span class="label"><i></i>The desk</span> &nbsp; <span class="tag">Planned</span></div>
+  <div class="ab hd" id="d1" style="left:116px;top:220px;font-size:96px">Sealed bids.<br><em>One price.</em></div>
+  <div class="ab" id="d2" style="left:120px;top:470px;width:600px;font-size:28px;line-height:1.45;color:var(--ink2)"></div>
+  <div class="ab panel" id="d3" style="left:860px;top:150px;width:940px;padding:20px 40px">
+    <div class="row" id="r0"></div><div class="row" id="r1"></div><div class="row" id="r2"></div><div class="row" id="r3"></div>
+  </div>
+  <div class="ab mono" id="d4" style="left:860px;top:520px;width:940px;display:flex;justify-content:space-between;font-size:26px;color:var(--ink2);padding:0 6px"><span>Clearing price <b id="d4p" style="color:var(--acc);font-weight:500">0.86× mark</b></span><span>Every winner pays the same</span></div>
+  <div class="ab cmp" id="d5" style="left:860px;top:600px;width:940px">
+    <div><span class="label">Through the pool</span><b style="color:var(--down)">−33.5%</b></div>
+    <div><span class="label">Through NOWAKE</span><b style="color:var(--acc)">0.0%</b></div>
+  </div>
+  <div class="ab mono" id="d6" style="left:862px;top:845px;font-size:19px;color:var(--ink3)">Example bag and simulated bids</div>
+
+  <!-- E: live today + end card -->
+  <div class="ab" id="e0" style="left:0;width:1920px;top:150px;text-align:center"><div class="label"><i style="background:#9fe0bd"></i>Live today</div><div class="hd" style="font-size:84px;margin-top:22px">Before the desk, <em>the tools.</em></div></div>
+  <div class="ab card" id="e1" style="left:205px;top:400px"><b>Candle calculator</b><p>Paste any Elysium wallet. See the candle each bag would print.</p><span class="tag">Live</span></div>
+  <div class="ab card" id="e2" style="left:725px;top:400px"><b>Red-candle tape</b><p>The biggest single sells on Montra, as they happen.</p><span class="tag">Live</span></div>
+  <div class="ab card" id="e3" style="left:1245px;top:400px"><b>Bag board</b><p>The biggest bags in trending coins, ranked by their candle.</p><span class="tag">Live</span></div>
+  <div class="ab" id="e4" style="left:0;width:1920px;top:745px;text-align:center"><span class="pill"><i></i>Live on Montra · $NOWAKE</span></div>
+  <div class="ab mono" id="e5" style="left:0;width:1920px;top:835px;text-align:center;font-size:22px;color:var(--ink3);letter-spacing:.08em">BUILT ON ELYSIUM</div>
+
+  <canvas id="grain" width="960" height="540" style="width:1920px;height:1080px"></canvas>
+</div>
+<script>
+const W = 1920, H = 1080, STEP = 14;
+const $ = id => document.getElementById(id);
+const cv = $("water"), x = cv.getContext("2d");
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = v => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+const out = v => 1 - Math.pow(1 - clamp(v), 3);
+const grid = v => Math.round(v / STEP) * STEP + STEP / 2;
+// opacity window with fades, and a small rise on the way in
+function win(t, a, b, f = .45) { return Math.min(ease((t - a) / f), 1 - ease((t - (b - f)) / f)); }
+function show(id, t, a, b, f = .45, dy = 18) { const e = $(id), o = win(t, a, b, f); e.style.opacity = o; e.style.transform = `translateY(${(1 - out((t - a) / (f * 1.6))) * dy}px)`; e.style.visibility = o <= 0.001 ? "hidden" : "visible"; }
+
+// grain (fixed seed, shifted per frame)
+const gc = $("grain"), gx = gc.getContext("2d"), GN = gx.createImageData(960, 540);
+let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+for (let i = 0; i < GN.data.length; i += 4) { const v = rnd() * 255; GN.data[i] = GN.data[i + 1] = GN.data[i + 2] = v; GN.data[i + 3] = 255; }
+gx.putImageData(GN, 0, 0);
+
+// candles on the tape (scene B), x as share of width, drop %, delay
+const TAPE = [[.17, 10.8, 0], [.31, 9.5, .25], [.44, 7.9, .5], [.57, 9.4, .7], [.70, 9.4, .9], [.83, 8.5, 1.1]];
+function candle(cx, surf, depth, alpha, red) {
+  for (let k = -1; k <= 1; k++) for (let y = surf; y <= surf + depth; y += STEP) {
+    x.globalAlpha = alpha * (.95 - .5 * (y - surf) / Math.max(1, depth)); x.fillStyle = red;
+    x.beginPath(); x.arc(cx + k * STEP, y, 3.4, 0, 6.283); x.fill();
+  }
+  if (depth > STEP) for (let y = surf + depth + STEP; y <= surf + depth + 2 * STEP; y += STEP) { x.globalAlpha = alpha * .4; x.beginPath(); x.arc(cx, y, 2.2, 0, 6.283); x.fill(); }
+}
+function ripple(cx, surf, p, alpha, col) { if (p <= 0 || p >= 1) return; x.globalAlpha = (1 - p) * .7 * alpha; x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, surf, 20 + p * 230, 3 + p * 26, 0, 0, 6.283); x.stroke(); }
+
+function water(t) {
+  x.clearRect(0, 0, W, H);
+  // the surface rises a little for the logo scene, and settles again
+  const surf = grid(t < 9 ? 740 : t < 13.6 ? 740 + 120 * ease((t - 9) / 1.2) : t < 20 ? 860 + 60 * ease((t - 13.6) / 1) : 920 - 20 * ease((t - 20) / 1));
+  const calm = t < 8.2 ? 1 : 1 - .75 * ease((t - 8.2) / 1.4);       // shimmer amplitude
+  const ink = "#eef4f8", red = "#f0868b", acc = "#9fd8ff";
+  for (let y = surf; y < H + STEP; y += STEP) {
+    const depth = (y - surf) / (H - surf + 1);
+    for (let cx = STEP / 2; cx < W; cx += STEP) {
+      const sh = Math.sin(cx * .011 + t * 1.3 + y * .08) * .5 + .5;
+      x.globalAlpha = (y === surf ? .55 : .2 * Math.pow(1 - depth, 1.4) + .03) * (1 - .3 * calm + .3 * calm * sh);
+      x.fillStyle = ink; x.beginPath(); x.arc(cx, y, y === surf ? 2.3 : 1.7, 0, 6.283); x.fill();
+    }
+  }
+  // A: one big candle in the middle
+  if (t < 9) {
+    const g = ease((t - 2.1) / .7), a = 1 - ease((t - 8.0) / .8), cx = grid(W * .5);
+    if (g > 0) { candle(cx, surf, Math.round(g * 240 / STEP) * STEP, a, red); ripple(cx, surf, (t - 2.1) / 1.6, a, red); ripple(cx, surf, (t - 2.6) / 1.8, a, red); }
+    // B: the tape fills with more candles
+    TAPE.forEach(([fx, drop, d], i) => { const t0 = 5 + d, gg = ease((t - t0) / .55); if (gg <= 0) return; const cx2 = grid(W * fx); candle(cx2, surf, Math.round(gg * drop * 18 / STEP) * STEP, a, red); ripple(cx2, surf, (t - t0) / 1.5, a, red); });
+  }
+  // C/D/E: a calm stretch on the surface where the desk sits
+  if (t > 9.2) {
+    const a = ease((t - 9.2) / 1), cx = grid(W * .5), span = 24 * ease((t - 9.2) / 2);
+    for (let i = -span; i <= span; i++) { x.globalAlpha = a * (1 - Math.abs(i) / (span + 2)); x.fillStyle = acc; x.beginPath(); x.arc(cx + i * STEP, surf, 2.8, 0, 6.283); x.fill(); }
+  }
+  x.globalAlpha = 1;
+  return surf;
+}
+
+function rowsHTML(k) {
+  const B = [["0x7a1f…c210", "0x9f3a…e1c4", "20M", .92, 100], ["0x33be…0f9d", "0x41d0…77ab", "15M", .90, 100], ["0xc902…41aa", "0xe8b2…0c13", "25M", .86, 87], ["0x5d0e…a77b", "0x06fa…d921", "10M", .81, 0]];
+  return B.map(([w, c, s, p, f]) =>
+    k === 0 ? `<span class="w">${w}</span><span>commit ${c}</span><span class="st">Sealed</span>`
+    : k === 1 ? `<span class="w">${w}</span><span>${s} at ${p.toFixed(2)}× mark</span><span class="st">Revealed</span>`
+    : `<span class="w" style="opacity:${f ? 1 : .45}">${w}</span><span style="display:flex;align-items:center;gap:18px;opacity:${f ? 1 : .45}"><span class="bar" style="flex:1"><i style="width:${f}%"></i></span>${f ? "pays 0.86×" : "not filled"}</span><span class="st ${f ? "ok" : ""}" style="opacity:${f ? 1 : .55}">${f ? (f < 100 ? "Filled " + f + "%" : "Filled") : "Bag gone"}</span>`);
+}
+let lastK = -1;
+function render(t) {
+  const surf = water(t);
+  // A
+  show("a0", t, .2, 8.4); show("a1", t, .3, 3.6); show("a2", t, 3.5, 5.2);
+  const a3 = $("a3"); a3.style.left = (grid(W * .5) - 210) + "px"; a3.style.top = (surf - 110) + "px"; show("a3", t, 1.4, 5.0, .4, 10);
+  show("a4", t, 2.5, 5.0, .4); show("a5", t, 2.9, 5.0, .4, 10);
+  const pct = 33.5 * out((t - 2.4) / .9); $("a4").textContent = "−" + pct.toFixed(1) + "%";
+  // B
+  show("b1", t, 5.1, 8.4);
+  $("b-labels").innerHTML = TAPE.map(([fx, drop, d]) => { const o = win(t, 5.25 + d, 8.4, .35); return o > 0 ? `<div class="ab mono" style="left:${grid(W * fx) - 90}px;width:180px;top:${surf - 62}px;text-align:center;font-size:24px;color:#f0868b;opacity:${o}">−${drop.toFixed(1)}%</div>` : ""; }).join("");
+  // C
+  const mk = ease((t - 8.9) / 1.1), sl = 1 - ease((t - 9.7) / 1.2);
+  $("mk-top").setAttribute("transform", `translate(${-14 * sl} 0)`); $("mk-bot").setAttribute("transform", `translate(${14 * sl} 0)`);
+  const cm = $("c-mark"); cm.style.opacity = win(t, 8.8, 13.5, .6); cm.style.transform = `scale(${.86 + .14 * mk})`;
+  show("c1", t, 10.6, 13.5, .6); show("c2", t, 11.3, 13.5, .6);
+  // D
+  show("d0", t, 13.7, 20.0); show("d1", t, 13.8, 20.0);
+  const k = t < 15.9 ? 0 : t < 17.3 ? 1 : 2;
+  if (k !== lastK) { const h = rowsHTML(k); ["r0", "r1", "r2", "r3"].forEach((id, i) => $(id).innerHTML = h[i]); lastK = k; }
+  ["r0", "r1", "r2", "r3"].forEach((id, i) => { $(id).style.opacity = clamp((t - 14.1 - i * .12) / .35); });
+  $("d2").innerHTML = ["List the bag with a minimum price and a window.", "Bids are revealed together when it closes.", "Bids fill from the top. One clearing price."][k] + "<br><span style='color:var(--ink3)'>" + ["Buyers commit hidden bids in HYPE.", "Nobody saw a price before this.", "The escrow moves the bag wallet to wallet."][k] + "</span>";
+  show("d2", t, 14.0, 20.0); show("d3", t, 13.9, 20.0, .5, 24);
+  show("d4", t, 17.4, 20.0, .4, 10); show("d5", t, 18.0, 20.0, .45, 16); show("d6", t, 18.3, 20.0, .4, 0);
+  // E
+  show("e0", t, 20.1, 22.4); show("e1", t, 20.2, 22.4, .45, 30); show("e2", t, 20.4, 22.4, .45, 30); show("e3", t, 20.6, 22.4, .45, 30);
+  const end = t > 22.2;
+  cm.style.top = (end ? 170 : 250) + 'px'; $('c1').style.top = (end ? 445 : 560) + 'px'; $('c2').style.top = (end ? 615 : 735) + 'px';
+  if (end) { cm.style.opacity = ease((t - 22.3) / .7); cm.style.transform = "scale(1)"; $("mk-top").setAttribute("transform", ""); $("mk-bot").setAttribute("transform", ""); }
+  show("c1", t, end ? 22.5 : 10.1, end ? 99 : 13.5, .6); show("c2", t, end ? 22.8 : 10.8, end ? 99 : 13.5, .6);
+  show("e4", t, 23.2, 99, .5, 10); show("e5", t, 23.5, 99, .5, 0);
+  // fade in from black, and grain drift
+  $("stage").style.filter = `brightness(${clamp(t / .5)})`;
+  gc.style.transform = `translate(${(t * 37) % 4}px,${(t * 53) % 4}px)`;
+}
+window.render = render; window.DURATION = 26;
+render(0);
+</script>
+</body></html>
